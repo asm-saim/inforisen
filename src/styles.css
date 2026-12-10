@@ -674,3 +674,39 @@ img { max-width: 100%; display: block; }
   .ft__col--addr { grid-column: 1 / -1; }
 }
 @media (max-width: 480px) { .ft__legal { flex-direction: column; } }
+
+/* ---------- Story / About ---------- */
+.story { position: relative; overflow: hidden; padding: 90px 0; background:
+  linear-gradient(105deg, transparent 18%, rgba(160, 80, 20, .14) 30%, transparent 42%),
+  linear-gradient(80deg, transparent 55%, rgba(160, 80, 20, .12) 68%, transparent 80%),
+  radial-gradient(ellipse at 80% 0%, rgba(120, 55, 15, .35), transparent 55%), #050302; }
+.story__grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+.story__copy { max-width: 400px; }
+.story__title { margin: 0 0 18px; }
+.story__copy p { font-size: 10.5px; line-height: 1.7; color: #ece6e1; margin-bottom: 10px; }
+.story__copy .btn { margin-top: 22px; gap: 8px; }
+
+.story__art { position: relative; justify-self: center; width: min(100%, 520px); aspect-ratio: 1; display: grid; place-items: center; }
+.story__ring { position: absolute; border-radius: 50%; border: 1px solid rgba(255, 122, 26, .3); }
+.story__ring--1 { width: 56%; height: 56%; border-color: rgba(255, 122, 26, .55); }
+.story__ring--2 { width: 74%; height: 74%; border-color: rgba(255, 122, 26, .4); }
+.story__ring--3 { width: 92%; height: 92%; border-color: rgba(255, 122, 26, .28);
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 122, 26, .09) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(255, 122, 26, .09) 0 1px, transparent 1px 22px);
+  -webkit-mask: radial-gradient(closest-side, #000 60%, transparent); mask: radial-gradient(closest-side, #000 60%, transparent); }
+.story__ring--3 { -webkit-mask: none; mask: none; background-clip: padding-box; }
+.story__coin { position: relative; width: 38%; aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: linear-gradient(180deg, #ff8a2c, #ff6a00); box-shadow: 0 0 60px rgba(255, 122, 26, .45); }
+.story__btc { width: 66%; height: 66%; }
+.is-in .story__coin { animation: float 7s ease-in-out infinite; }
+.story__curl { position: absolute; width: 70px; color: var(--accent); }
+.story__curl--a { right: 2%; top: 4%; }
+.story__curl--b { left: 2%; bottom: 8%; }
+
+@media (max-width: 860px) {
+  .story { padding: 64px 0; }
+  .story__grid { grid-template-columns: 1fr; gap: 48px; }
+  .story__copy { max-width: none; }
+  .story__copy p { font-size: 12px; }
+  .story__art { width: min(86vw, 420px); }
+}

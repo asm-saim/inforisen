@@ -15,10 +15,11 @@ import Faq from "./components/Faq.jsx";
 import Blog from "./components/Blog.jsx";
 import PaymentGateways from "./components/PaymentGateways.jsx";
 import Footer from "./components/Footer.jsx";
+import Story from "./components/Story.jsx";
 
 export default function App() {
   const [theme, setTheme] = useState(
-    () => localStorage.getItem("theme") || "dark"
+    () => localStorage.getItem("theme") || "dark",
   );
 
   useEffect(() => {
@@ -39,13 +40,16 @@ export default function App() {
         <HowItWorks />
         <Payments />
         <Features />
+        <Story/>
         <Advantages />
         <Benefit />
         <Affiliate />
         <Testimonials />
         <Countries />
-        <Faq/>
-        <Blog/>
+        <Faq />
+        <Blog />
+        <PaymentGateways />
+        <Footer />
       </main>
     </>
   );
