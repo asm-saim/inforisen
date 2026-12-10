@@ -654,8 +654,8 @@ img { max-width: 100%; display: block; }
 .ft__logo { display: inline-block; font-size: 40px; font-weight: 600; line-height: 1; letter-spacing: -1px; color: transparent; -webkit-text-stroke: 1px #6b3a1a; margin-bottom: 10px; }
 .ft__brand p { max-width: 320px; font-size: 12px; line-height: 1.7; color: #d8d2cd; }
 .ft__follow h4 { font-size: 13px; margin-bottom: 10px; }
-.ft__follow ul { list-style: none; padding: 0; display: flex; gap: 8px; justify-content: flex-end; }
-.ft__follow a { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .06); transition: transform .25s, border-color .25s; }
+.ft__follow ul { list-style: none; padding: 0; display: flex; gap: 10px; justify-content: flex-end; }
+.ft__follow a { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .06); transition: transform .25s, border-color .25s; }
 .ft__follow a:hover { transform: translateY(-3px); border-color: var(--accent); }
 
 .ft__grid { display: grid; grid-template-columns: 1.55fr 1fr 1fr 1.3fr 1fr; gap: 28px; padding: 32px 0 40px; }

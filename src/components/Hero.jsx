@@ -36,8 +36,8 @@ export default function Hero() {
           </p>
 
           <div className="hero__cta">
-            <a href="#sign-in" className="btn btn--primary"><LockIcon /> Sign In</a>
-            <a href="#sign-up" className="btn btn--ghost">Create An Account</a>
+            <a href="#sign-in" className="btn btn--primary btn--sm"><LockIcon /> Sign In</a>
+            <a href="#sign-up" className="btn btn--ghost btn--sm">Create An Account</a>
           </div>
         </div>
 
