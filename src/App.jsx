@@ -11,6 +11,7 @@ import Benefit from "./components/Benefit.jsx";
 import Affiliate from "./components/Affiliate.jsx";
 import Testimonials from "./components/Testimonials.jsx";
 import Countries from "./components/Countries.jsx";
+import Faq from "./components/Faq.jsx";
 
 export default function App() {
   const [theme, setTheme] = useState(
@@ -40,6 +41,7 @@ export default function App() {
         <Affiliate />
         <Testimonials />
         <Countries />
+        <Faq/>
       </main>
     </>
   );
