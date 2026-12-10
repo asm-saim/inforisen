@@ -28,7 +28,7 @@ export default function Footer() {
             {SOCIAL.map((s) => (
               <li key={s.n}>
                 <a href={s.href} aria-label={s.n} style={{ color: s.c }}>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.d} /></svg>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d={s.d} /></svg>
                 </a>
               </li>
             ))}
