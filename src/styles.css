@@ -475,16 +475,24 @@ img { max-width: 100%; display: block; }
 .tm__item { width: var(--w); margin: 0; cursor: pointer; opacity: .28; filter: saturate(.6); transition: opacity .6s, filter .6s; }
 .tm__item.is-on { opacity: 1; filter: none; cursor: default; }
 .tm__card {
-  position: relative; margin: 0; height: 150px; padding: 20px 22px; border-radius: 12px; border: 1px solid rgba(255, 150, 70, .25);
-  background: linear-gradient(180deg, #1b1a1a, #070606);
-  transition: border-color .5s, box-shadow .5s;
+  position: relative; margin: 0; height: 150px; padding: 20px 22px; border-radius: 12px; border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, #1b1a1a, #070606) padding-box,
+    linear-gradient(135deg, #ffb06a, #ff6a1a 45%, #6a3212) border-box;
+  transition: box-shadow .5s, background .5s;
 }
-.tm__item.is-on .tm__card { border-color: rgba(255, 150, 70, .7); box-shadow: 0 0 28px rgba(255, 122, 26, .15); }
+.tm__item.is-on .tm__card {
+  box-shadow: 0 0 28px rgba(255, 122, 26, .2);
+  background:
+    linear-gradient(180deg, #1b1a1a, #070606) padding-box,
+    linear-gradient(135deg, #ffd0a0, #ff7a1a 45%, #ffb06a) border-box;
+}
 .tm__card::after { content: ""; position: absolute; left: 22px; bottom: -11px; border: 11px solid transparent; border-bottom: 0; border-top-color: #0b0a0a; }
 .tm__stars { display: inline-flex; gap: 4px; padding: 6px 10px; margin-bottom: 14px; color: #fff; background: rgba(255, 255, 255, .08); border-radius: 6px; }
 .tm__card p { font-size: 10.5px; line-height: 1.7; color: #ece6e1; }
 .tm__who { display: flex; align-items: center; gap: 12px; margin: 14px 0 0 4px; }
 .tm__who img { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent); object-fit: cover; }
+.tm__avatar { width: 44px; height: 44px; border-radius: 50%; border: 2px solid var(--accent); background: linear-gradient(135deg, #3a2212, #1a120d); color: #ffb06a; display: grid; place-items: center; font-size: 12px; font-weight: 700; flex: none; }
 .tm__who b { display: block; font-size: 12px; font-weight: 600; color: var(--accent); }
 .tm__who small { display: block; font-size: 10.5px; color: #e6e2df; }
 

@@ -2,15 +2,48 @@ import { useEffect, useRef, useState } from "react";
 import zin from "../assets/avatars/zin.png";
 import emily from "../assets/avatars/emily.png";
 
-const TEXT = "I've been using inforisen's SMM panel services for a few months now, and the results blow me away. My social media following has grown significantly, and the engagement on my posts has skyrocketed. Thank you for delivering such amazing results!";
 const REVIEWS = [
-  { name: "Zin Min Khant", role: "Business Owner", img: zin, text: TEXT },
-  { name: "Emily", role: "Social Media Influencer", img: emily, text: TEXT },
-  { name: "Zin Min Khant", role: "Business Owner", img: zin, text: TEXT },
-  { name: "Emily", role: "Social Media Influencer", img: emily, text: TEXT },
-  { name: "Zin Min Khant", role: "Business Owner", img: zin, text: TEXT },
-  { name: "Emily", role: "Social Media Influencer", img: emily, text: TEXT },
+  {
+    name: "Zin Min Khant",
+    role: "Business Owner",
+    img: zin,
+    text: "I've been using Inforisen's SMM panel for a few months now and the results blow me away. My social media following has grown significantly, and engagement on my posts has skyrocketed.",
+  },
+  {
+    name: "Emily Carter",
+    role: "Social Media Influencer",
+    img: emily,
+    text: "Delivery is fast and the prices are honestly hard to beat. I use Inforisen for every campaign launch and the engagement looks natural, which matters a lot for my brand.",
+  },
+  {
+    name: "Rahim Uddin",
+    role: "SMM Reseller",
+    text: "As a reseller, consistency is everything. Orders start quickly, the dashboard is easy to manage, and my clients are happy with the quality. It's become my go-to panel.",
+  },
+  {
+    name: "Sophia Martinez",
+    role: "E-commerce Owner",
+    text: "We needed affordable social proof for a new store launch. Inforisen delivered exactly what we ordered, and the support team answered my questions within minutes.",
+  },
+  {
+    name: "Daniel Okoye",
+    role: "Digital Marketer",
+    text: "The range of services across platforms saves me a ton of time. I can handle Instagram, YouTube, and TikTok orders from one place without juggling multiple providers.",
+  },
+  {
+    name: "Ayesha Rahman",
+    role: "Content Creator",
+    text: "I was skeptical at first, but the refill support and smooth ordering process won me over. My channel growth has been steady and the pricing fits my budget perfectly.",
+  },
 ];
+
+const initials = (name) =>
+  name
+    .split(" ")
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join("");
 
 const Star = ({ s }) => (
   <svg width={s} height={s} viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c1 7 5 11 12 12-7 1-11 5-12 12-1-7-5-11-12-12 7-1 11-5 12-12z" fill="currentColor" /></svg>
@@ -26,7 +59,7 @@ const Five = () => (
 export default function Testimonials() {
   const ref = useRef(null);
   const [seen, setSeen] = useState(false);
-  const [idx, setIdx] = useState(0);
+  const [idx, setIdx] = useState(1);
   const [per, setPer] = useState(2);
   const [paused, setPaused] = useState(false);
   const max = REVIEWS.length - per;
@@ -76,7 +109,11 @@ export default function Testimonials() {
                   <p>{r.text}</p>
                 </blockquote>
                 <figcaption className="tm__who">
-                  <img src={r.img} alt="" width="44" height="44" loading="lazy" />
+                  {r.img ? (
+                    <img src={r.img} alt="" width="44" height="44" loading="lazy" />
+                  ) : (
+                    <span className="tm__avatar" aria-hidden="true">{initials(r.name)}</span>
+                  )}
                   <span><b>{r.name}</b><small>{r.role}</small></span>
                 </figcaption>
               </figure>
