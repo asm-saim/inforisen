@@ -598,3 +598,79 @@ img { max-width: 100%; display: block; }
 @media (max-width: 560px) {
   .blog__grid { grid-template-columns: 1fr; gap: 36px; }
 }
+
+/* ---------- Payment gateways ---------- */
+.gw { position: relative; padding: 10px 0 110px; background: #000; }
+.gw .container { display: flex; flex-direction: column; gap: 84px; max-width: 64rem; }
+.gw__frame { position: relative; border: 1px solid var(--accent); border-radius: 18px; padding: 22px 20px 20px; }
+.gw__title { position: absolute; top: 0; left: 68px; transform: translateY(-50%); background: #000; padding: 0 14px; display: flex; align-items: center; gap: 10px; line-height: 1; }
+.gw__title small { align-self: flex-start; font-size: 10px; font-weight: 600; color: #fff; margin-bottom: 8px; }
+.gw__ps { font-family: var(--font-head); font-size: 34px; font-style: italic; color: #4b2f8f; }
+.gw__ps sub { display: block; font-size: 7px; font-style: normal; font-family: var(--font-body); color: #8a8a8a; margin: -4px 0 0 12px; }
+.gw__with { font-family: var(--font-head); font-size: 26px; font-weight: 700; color: #1b8a5a; }
+.gw__eps { font-size: 38px; font-weight: 800; font-style: italic; letter-spacing: -1px; color: #1fa56a; }
+.gw__grid { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 16px 14px; }
+.gw__tile {
+  height: 58px; display: grid; place-items: center; padding: 0 8px; border-radius: 10px; overflow: hidden;
+  border: 1px solid rgba(255, 122, 26, .32);
+  background: repeating-linear-gradient(135deg, rgba(255, 122, 26, .07) 0 6px, transparent 6px 18px), #0b0806;
+  transition: border-color .25s, box-shadow .25s;
+}
+.gw__tile:hover { border-color: var(--accent); box-shadow: 0 0 18px rgba(255, 122, 26, .3); }
+.gw__tile img { max-height: 70%; max-width: 100%; object-fit: contain; }
+.gw__mark { font-size: 15px; font-weight: 800; line-height: 1; white-space: nowrap; letter-spacing: -.3px; }
+.gw__mark.is-small { font-size: 10px; letter-spacing: 0; white-space: normal; text-align: center; line-height: 1.1; }
+.gw__mark.has-tile { padding: 6px 8px; border-radius: 6px; font-size: 12px; }
+.gw__mark.is-round { padding: 4px 6px; border-radius: 50%; }
+.gw__mc { position: relative; width: 34px; height: 22px; }
+.gw__mc i { position: absolute; top: 0; width: 22px; height: 22px; border-radius: 50%; }
+.gw__mc i:first-child { left: 0; background: #eb001b; }
+.gw__mc i:last-child { right: 0; background: #f79e1b; mix-blend-mode: screen; }
+
+@media (max-width: 860px) {
+  .gw__grid { grid-template-columns: repeat(4, 1fr); }
+  .gw__title { left: 32px; }
+}
+@media (max-width: 520px) {
+  .gw .container { gap: 64px; }
+  .gw__grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .gw__tile { height: 50px; }
+  .gw__title { left: 18px; }
+}
+
+/* ---------- Footer ---------- */
+.ft { position: relative; overflow: hidden; padding-top: 64px; background: radial-gradient(ellipse at 50% 100%, rgba(150, 70, 20, .35), transparent 60%), #050302; }
+.ft h4 { font-size: 13px; font-weight: 500; color: var(--accent); margin-bottom: 14px; }
+.ft__top { display: flex; justify-content: space-between; gap: 32px; padding-bottom: 28px; border-bottom: 1px solid rgba(255, 122, 26, .55); max-width: 64rem; }
+.ft .container { max-width: 64rem; }
+.ft__logo { display: inline-block; font-size: 40px; font-weight: 600; line-height: 1; letter-spacing: -1px; color: transparent; -webkit-text-stroke: 1px #6b3a1a; margin-bottom: 10px; }
+.ft__brand p { max-width: 280px; font-size: 9.5px; line-height: 1.7; color: #d8d2cd; }
+.ft__follow h4 { font-size: 12px; margin-bottom: 10px; }
+.ft__follow ul { list-style: none; padding: 0; display: flex; gap: 8px; justify-content: flex-end; }
+.ft__follow a { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 6px; border: 1px solid rgba(255, 255, 255, .22); background: rgba(255, 255, 255, .06); transition: transform .25s, border-color .25s; }
+.ft__follow a:hover { transform: translateY(-3px); border-color: var(--accent); }
+
+.ft__grid { display: grid; grid-template-columns: 1.55fr 1fr 1fr 1.3fr 1fr; gap: 28px; padding: 32px 0 40px; }
+.ft__col p, .ft__col a { font-size: 10px; line-height: 1.6; color: #e6e2df; }
+.ft__col--addr p { max-width: 150px; }
+.ft__email { margin-top: 18px; }
+.ft__col ul { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 11px; }
+.ft__col li a { transition: color .2s; }
+.ft__col a:hover { color: var(--accent-2); }
+.ft__legal { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 9px; color: #e6e2df; padding-bottom: 36px; }
+.ft__policy { display: flex; gap: 12px; }
+.ft__policy a:hover { color: var(--accent-2); }
+
+.ft__stage { position: relative; height: clamp(150px, 22vw, 290px); margin-top: 10px; overflow: hidden; }
+.ft__big { position: absolute; left: 50%; top: 0; transform: translateX(-50%); font-size: clamp(84px, 15vw, 210px); font-weight: 600; line-height: 1; letter-spacing: -.02em; white-space: nowrap; color: transparent; -webkit-text-stroke: 1.5px #d9822f; text-shadow: 0 0 24px rgba(255, 140, 50, .45); }
+.ft__big--ref { top: auto; bottom: -62%; transform: translateX(-50%) scaleY(-1); opacity: .22; -webkit-mask: linear-gradient(0deg, transparent 10%, #000); mask: linear-gradient(0deg, transparent 10%, #000); }
+.ft__lines { position: absolute; left: 0; right: 0; bottom: 0; height: 62%; background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .28) 0 2px, transparent 2px 22px); -webkit-mask: linear-gradient(180deg, transparent, #000 25%); mask: linear-gradient(180deg, transparent, #000 25%); }
+.ft__light { position: absolute; left: 50%; bottom: -40%; width: 46%; aspect-ratio: 2; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255, 235, 215, .8), rgba(255, 160, 80, .35) 55%, transparent); filter: blur(14px); }
+
+@media (max-width: 860px) {
+  .ft__top { flex-direction: column; }
+  .ft__follow ul { justify-content: flex-start; }
+  .ft__grid { grid-template-columns: repeat(2, 1fr); gap: 32px 24px; }
+  .ft__col--addr { grid-column: 1 / -1; }
+}
+@media (max-width: 480px) { .ft__legal { flex-direction: column; } }
