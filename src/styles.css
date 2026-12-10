@@ -158,6 +158,8 @@ img { max-width: 100%; display: block; }
   .hero__art { justify-self: center; max-width: 420px; }
   .hero__text { max-width: 100%; }
   .btn { flex: 1 1 180px; }
+  .pay__head .btn,
+  .svc__info .btn { flex: 0 0 auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
