@@ -224,11 +224,11 @@ img { max-width: 100%; display: block; }
 .svc-tab img { border-radius: 50%; }
 
 .svc__card {
-  display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 20px; min-height: 280px; padding: 20px 30px;
-  border-radius: 14px; border: 1px solid rgba(255, 150, 70, 0.45); background: rgba(0, 0, 0, 0.35);
+  display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 20px; min-height: 280px; padding: 30px 30px 20px;
+  border-radius: 14px; border: 1px solid rgba(255, 150, 70, 0.45);
 }
 .svc__art { display: flex; justify-content: center; animation: swap .6s cubic-bezier(.2, .8, .2, 1); }
-.svc__art > img { width: 100%; max-width: 440px; height: auto; margin: -20px 0; animation: float 7s ease-in-out infinite; }
+.svc__art > img { width: 100%; max-width: 440px; height: auto; }
 .svc__art-alt { position: relative; width: 100%; max-width: 380px; height: 260px; display: grid; place-items: center; }
 .svc__art-alt .blob { position: absolute; width: 74%; height: 80%; border-radius: 18px 18px 40px 18px; background: linear-gradient(135deg, #ff7a1a, #ff9a3d); box-shadow: 0 0 60px rgba(255, 122, 26, 0.35); }
 .svc__art-alt > img { position: relative; width: 150px; height: 150px; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.55)); animation: float 5s ease-in-out infinite; }
@@ -682,7 +682,7 @@ img { max-width: 100%; display: block; }
   radial-gradient(ellipse at 80% 0%, rgba(120, 55, 15, .35), transparent 55%), #050302; }
 .story__grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
 .story__copy { max-width: 400px; }
-.story__title { margin: 0 0 18px; }
+.story__title { margin: 0 0 18px; white-space: nowrap; }
 .story__copy p { font-size: 10.5px; line-height: 1.7; color: #ece6e1; margin-bottom: 10px; }
 .story__copy .btn { margin-top: 22px; gap: 8px; }
 
@@ -709,4 +709,7 @@ img { max-width: 100%; display: block; }
   .story__copy { max-width: none; }
   .story__copy p { font-size: 12px; }
   .story__art { width: min(86vw, 420px); }
+}
+@media (max-width: 420px) {
+  .story__title { white-space: normal; }
 }
