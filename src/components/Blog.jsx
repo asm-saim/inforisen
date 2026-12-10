@@ -1,10 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+import aiSmmPanel from "../assets/blog/ai-smm-panel.png";
+import marketingCubes from "../assets/blog/marketing-cubes.png";
+import smmPanelCrypto from "../assets/blog/smm-panel-crypto.png";
 
-/*
-  To use real cover images: put them in src/assets/blog/, import them here
-  (e.g. import smm from "../assets/blog/smm-panel.webp") and set `img: smm`.
-  Posts without `img` fall back to a gradient cover.
-*/
 const POSTS = [
   {
     slug: "what-is-smm-panel",
@@ -12,8 +10,7 @@ const POSTS = [
     date: "Sunday, 08 Mar 2026",
     title: "What is SMM Panel? Why SMM Panels are important in 2024?",
     excerpt: "In today's digital age, Social Media Marketing (SMM) is a fundamental part of any marketing strategy. A Social Media Marketing panel (SMM Panel) is a platform that lets you buy followers, likes and views from one dashboard.",
-    cover: "linear-gradient(160deg, #4f7fd1 0%, #7c6bf0 45%, #5b47e0 100%)",
-    glow: "rgba(255, 200, 240, .55)",
+    img: aiSmmPanel,
   },
   {
     slug: "tiktok-smm-panel-thailand",
@@ -21,8 +18,7 @@ const POSTS = [
     date: "Sunday, 08 Mar 2026",
     title: "Buy the Best and Cheapest TikTok SMM Panel Service in Thailand from",
     excerpt: "Welcome to the most complete guide on TikTok SMM Panels! If you want to improve your TikTok presence, gain more followers, likes, views, and comments, this guide covers it all.",
-    cover: "linear-gradient(160deg, #e9b9f2 0%, #d9d0f7 50%, #a9d6f5 100%)",
-    glow: "rgba(255, 120, 190, .45)",
+    img: marketingCubes,
   },
   {
     slug: "facebook-smm-panel-bangladesh",
@@ -30,8 +26,7 @@ const POSTS = [
     date: "Sunday, 08 Mar 2026",
     title: "Complete Guideline to Buy the Best and Cheapest Facebook SMM Panel Service in Bangladesh",
     excerpt: "Are you struggling to make your Facebook posts viral? A Facebook SMM panel might be your secret weapon! Here is the most complete guidance about the Facebook SMM panel.",
-    cover: "linear-gradient(160deg, #a64df2 0%, #6f7cf5 45%, #1a0f4d 100%)",
-    glow: "rgba(120, 140, 255, .55)",
+    img: smmPanelCrypto,
   },
 ];
 
