@@ -16,23 +16,56 @@ import Blog from "./components/Blog.jsx";
 import PaymentGateways from "./components/PaymentGateways.jsx";
 import Footer from "./components/Footer.jsx";
 import Story from "./components/Story.jsx";
+import Auth from "./components/Auth.jsx";
+
+const TITLES = {
+  home: "Inforisen – World's Best and Cheapest SMM Panel",
+  signup: "Sign Up – Inforisen",
+  signin: "Sign In – Inforisen",
+};
+
+const viewFromHash = (hash) =>
+  hash === "#sign-up" ? "signup" : hash === "#sign-in" ? "signin" : "home";
+
 
 export default function App() {
   const [theme, setTheme] = useState(
     () => localStorage.getItem("theme") || "dark",
   );
+  const [view, setView] = useState(() => viewFromHash(window.location.hash));
+
+  useEffect(() => {
+    const onHash = () => setView(viewFromHash(window.location.hash));
+    window.addEventListener("hashchange", onHash);
+    return () => window.removeEventListener("hashchange", onHash);
+  }, []);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     localStorage.setItem("theme", theme);
   }, [theme]);
 
+  useEffect(() => {
+    document.title = TITLES[view];
+    if (view !== "home") window.scrollTo(0, 0);
+  }, [view]);
+
+  const toggleTheme = () => setTheme(theme === "dark" ? "light" : "dark");
+
+  if (view !== "home") {
+    return (
+      <Auth
+        key={view}
+        mode={view}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+    );
+  }
+
   return (
     <>
-      <Navbar
-        theme={theme}
-        onToggleTheme={() => setTheme(theme === "dark" ? "light" : "dark")}
-      />
+      <Navbar theme={theme} onToggleTheme={toggleTheme} />
       <main>
         <Hero />
         <Stats />

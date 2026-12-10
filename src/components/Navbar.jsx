@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import ThemeToggle from "./ThemeToggle.jsx";
 
 const LINKS = ["Home", "Service", "API", "About Us", "Contact Us", "Blog"];
 
@@ -35,15 +36,7 @@ export default function Navbar({ theme, onToggleTheme }) {
           <a href="#sign-up" className="nav__signup">
             <LockIcon /> Sign Up
           </a>
-          <button
-            className="toggle"
-            onClick={onToggleTheme}
-            role="switch"
-            aria-checked={theme === "dark"}
-            aria-label="Toggle dark mode"
-          >
-            <span className="toggle__knob" />
-          </button>
+          <ThemeToggle theme={theme} onToggle={onToggleTheme} />
           <button
             className="nav__burger"
             aria-label="Menu"
