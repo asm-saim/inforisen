@@ -167,6 +167,12 @@ img { max-width: 100%; display: block; }
   .svc__info .btn { flex: 0 0 auto; }
 }
 
+/* Phones: keep the hero CTAs on a single row */
+@media (max-width: 480px) {
+  .hero__cta { flex-wrap: nowrap; gap: 10px; }
+  .hero__cta .btn { flex: 0 1 auto; min-width: 0; padding: 0 14px; white-space: nowrap; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
